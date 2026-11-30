@@ -8,6 +8,7 @@ permalink: /
 <link rel="stylesheet" href="/assets/css/theme.css?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="/assets/css/home.css?v={{ site.time | date: '%s' }}">
 <script src="/assets/js/compare-slider.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="/assets/js/hover-swap.js?v={{ site.time | date: '%s' }}" defer></script>
 
 <div class="page">
 

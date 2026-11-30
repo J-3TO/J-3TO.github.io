@@ -301,20 +301,25 @@
 .compare-label.top   { top: 6px; bottom: auto; }
 
 /* Hover-swap thumbnail: the .swap-top image fades in on hover or keyboard
-   focus. On touch screens (no hover) a tap focuses it instead; tapping
-   elsewhere swaps back. */
+   focus. Touch screens have no real hover (and mobile browsers keep :hover
+   stuck after a tap), so there assets/js/hover-swap.js toggles .swapped on
+   each tap instead, and the hover rules only apply where hover exists. */
+.swap {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .swap .swap-top {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
-.swap:hover .swap-top,
+.swap.swapped .swap-top,
 .swap:focus-visible .swap-top {
   opacity: 1;
 }
 
-@media (hover: none) {
-  .swap:focus .swap-top { opacity: 1; }
+@media (hover: hover) {
+  .swap:hover .swap-top { opacity: 1; }
 }
 
 .swap:focus { outline: none; }
@@ -324,7 +329,8 @@
 }
 
 /* "Hover for U-Net" badge (shares its look with .compare-label).
-   It says "Tap" on touch screens and fades out once the swap happens. */
+   It fades out while hovered. On touch screens it just says "Tap" and stays
+   visible, since tapping again swaps back. */
 .swap-hint {
   right: 6px;
   display: flex;
@@ -347,15 +353,16 @@
 
 .hint-tap { display: none; }
 
-.swap:hover .swap-hint,
-.swap:focus-visible .swap-hint {
-  opacity: 0;
+.swap:focus-visible .swap-hint { opacity: 0; }
+
+@media (hover: hover) {
+  .swap:hover .swap-hint { opacity: 0; }
 }
 
 @media (hover: none) {
   .hint-hover { display: none; }
   .hint-tap   { display: inline; }
-  .swap:focus .swap-hint { opacity: 0; }
+  .hint-more  { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
