@@ -76,6 +76,21 @@ permalink: /
     </div>
   </div>
 
+  <div class="pub">
+    <div class="pub-thumb swap" tabindex="0" role="img" aria-label="Chest CT slice with the heatmap of a pulmonary embolism classifier trained on synthetic data; on hover, the heatmap of the same classifier trained on real data">
+      <img src="/images/thumbs/DataAnon_trained_synth.png" alt="Chest CT slice with the heatmap of a classifier trained on synthetic data">
+      <img class="swap-top" src="/images/thumbs/DataAnon_trained_on_real.png" alt="The same slice with the heatmap of a classifier trained on real data">
+      <span class="swap-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z"/></svg><span><span class="hint-hover">Hover</span><span class="hint-tap">Tap</span><span class="hint-more"> to compare</span></span></span>
+    </div>
+    <div>
+      <a class="pub-title" href="https://arxiv.org/abs/2611.33234" target="_blank" rel="noopener">Diagnostically Meaningful, Privacy-aware Synthetic Chest CT via Class-Conditional Latent Sampling in Diffusion Autoencoders</a>
+      <p class="pub-authors"><span class="me">Johannes B. Thalhammer</span>, Kacper Ogórek, Tina Dorosti, Sebastian Peterhansl, Daniel Frey, Zijin Huang, Theresa Hiu, Tobias Lasser, Daniela Pfeiffer, Franz Pfeiffer, Florian Schaff</p>
+      <p class="pub-venue"><em>Under submission</em></p>
+      <p class="pub-links"><a href="https://arxiv.org/abs/2611.33234" target="_blank" rel="noopener">arXiv</a></p>
+      <p class="pub-tldr">A diffusion autoencoder generates synthetic chest CTs with and without pulmonary embolism, rejecting samples that lie too close to training images in latent space. Classifiers trained only on the synthetic images nearly match those trained on real data (AUC 0.862 vs. 0.872).</p>
+    </div>
+  </div>
+
   <!-- Hover-swap thumbnail with wide images: "letterbox" shows the whole image on
        black instead of cropping it to a square (that would cut off the zoom insets). -->
   <div class="pub">
