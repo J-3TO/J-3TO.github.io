@@ -33,9 +33,17 @@ permalink: /
   <h2 class="section-title">Research</h2>
   <h3 class="subsection-title">First-author publications</h3>
 
+  <!-- Vertical comparison slider: the raw image (with the detector gap) is the
+       "compare-top" image and shows above the divider, so the gap stripe stops at
+       the line; dragging the divider up reveals more of the interpolated fill. -->
   <div class="pub">
-    <div class="pub-thumb plot">
-      <img src="/images/thumbs/detectorGap_Thumbnail.png" alt="Sinogram with detector gaps (original) next to the same sinogram with the gaps filled in (interpolated), with a zoomed-in crop of one gap below each">
+    <div class="pub-thumb compare vertical">
+      <img src="/images/thumbs/detectorGAP_interpol.png" alt="Crop of an X-ray image with the detector gap filled in by the network" draggable="false">
+      <img class="compare-top" src="/images/thumbs/detectorGAP_raw.png" alt="The same crop before interpolation, with a blank vertical detector gap" draggable="false">
+      <span class="compare-label right top">Raw</span>
+      <span class="compare-label right">Interpolated</span>
+      <span class="compare-handle"><span class="compare-knob"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
+      <input class="compare-range" type="range" min="0" max="100" value="50" aria-orientation="vertical" aria-label="Slide to compare the raw image with the gap-interpolated image">
     </div>
     <div>
       <a class="pub-title" href="https://arxiv.org/abs/2611.15614" target="_blank" rel="noopener">Learning-Based Interpolation of Detector Gaps in Photon-Counting X-ray Imaging</a>
@@ -61,33 +69,37 @@ permalink: /
     </div>
     <div>
       <a class="pub-title" href="/Neighbor2Inverse/">Neighbor2Inverse: Self-Supervised Denoising for Low-Dose ROI Phase Contrast CT</a>
-      <p class="pub-authors"><span class="me">Johannes B. Thalhammer</span>, Lorenzo D'Amico, Lucy Costello, Sebastian Peterhansl, Tina Dorosti, Florian Schaff, Jannis Ahlers, Ronan Smith, Marcus Kitchen, Franz Pfeiffer, Martin Donnelley, Daniela Pfeiffer, Kaye S. Morgan</p>
+      <p class="pub-authors"><span class="me">Johannes B. Thalhammer</span>, Lorenzo D'Amico, Lucy Costello, Sebastian Peterhansl, Daniel Frey, Tina Dorosti, Florian Schaff, Jannis Ahlers, Ronan Smith, Marcus Kitchen, Franz Pfeiffer, Martin Donnelley, Daniela Pfeiffer, Kaye S. Morgan</p>
       <p class="pub-venue"><em>Under submission</em></p>
-      <p class="pub-links"><a href="/Neighbor2Inverse/">project page</a><span class="sep">/</span><a href="https://github.com/J-3TO/Neighbor2Inverse" target="_blank" rel="noopener">code</a></p>
+      <p class="pub-links"><a href="/Neighbor2Inverse/">project page</a><span class="sep">/</span><a href="https://arxiv.org/abs/2605.01075" target="_blank" rel="noopener">arXiv</a><span class="sep">/</span><a href="https://github.com/J-3TO/Neighbor2Inverse" target="_blank" rel="noopener">code</a></p>
       <p class="pub-tldr">Each noisy projection is split into two subsampled copies with independent noise. Both are reconstructed, and a denoiser is trained on the resulting slice pairs, with no high-dose reference scans required.</p>
     </div>
   </div>
 
-  <!-- Paper without an image: text tile. To add an image, replace the tile div with
-       <div class="pub-thumb"><img src="/images/thumbs/NAME.png" alt="..."></div> -->
+  <!-- Hover-swap thumbnail with wide images: "letterbox" shows the whole image on
+       black instead of cropping it to a square (that would cut off the zoom insets). -->
   <div class="pub">
-    <div class="pub-thumb tile">
-      <span class="tile-venue">arXiv</span>
-      <span class="tile-year">2026</span>
+    <div class="pub-thumb swap letterbox" tabindex="0" role="img" aria-label="Undersampled cone-beam CT slice full of streak artifacts; on hover, the same slice after artifact reduction with the hybrid 2D-3D CNN">
+      <img src="/images/thumbs/hybrid_raw.png" alt="Undersampled cone-beam CT slice full of streak artifacts">
+      <img class="swap-top" src="/images/thumbs/hybrid_denoised.png" alt="The same slice after artifact reduction with the hybrid 2D-3D CNN">
+      <span class="swap-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z"/></svg><span><span class="hint-hover">Hover</span><span class="hint-tap">Tap</span><span class="hint-more"> for 2D-3D CNN</span></span></span>
     </div>
     <div>
       <a class="pub-title" href="https://arxiv.org/abs/2602.08727" target="_blank" rel="noopener">Artifact Reduction in Undersampled 3D Cone-Beam CTs using a Hybrid 2D-3D CNN Framework</a>
       <p class="pub-authors"><span class="me">Johannes Thalhammer</span>, Tina Dorosti, Sebastian Peterhansl, Daniela Pfeiffer, Franz Pfeiffer, Florian Schaff</p>
       <p class="pub-venue"><em>arXiv preprint</em>, 2026</p>
       <p class="pub-links"><a href="https://arxiv.org/abs/2602.08727" target="_blank" rel="noopener">arXiv</a><span class="sep">/</span><a href="https://github.com/J-3TO/2D-3DCNN_sparseview" target="_blank" rel="noopener">code</a></p>
-      <p class="pub-tldr">A 2D U-Net extracts per-slice features and a 3D decoder fuses them across the volume, giving slice-consistent artifact reduction at managable computational cost.</p>
+      <p class="pub-tldr">A 2D U-Net extracts per-slice features and a 3D decoder fuses them across the volume, giving slice-consistent artifact reduction at manageable computational cost.</p>
     </div>
   </div>
 
+  <!-- Paper with a hover-swap thumbnail: shows the first image, and fades to the
+       "swap-top" image on hover (or keyboard focus / tap on touch screens). -->
   <div class="pub">
-    <div class="pub-thumb tile">
-      <span class="tile-venue">J. Imaging Inform. Med.</span>
-      <span class="tile-year">2025</span>
+    <div class="pub-thumb swap" tabindex="0" role="img" aria-label="Sparse-view CT slice reconstructed from 16 views, full of streak artifacts; on hover, the same slice after U-Net artifact reduction">
+      <img src="/images/thumbs/MRI_PE_raw_sparse.png" alt="Sparse-view CT slice reconstructed from 16 views, full of streak artifacts">
+      <img class="swap-top" src="/images/thumbs/MRI_PE_UNet_prediction.png" alt="The same slice after U-Net artifact reduction">
+      <span class="swap-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z"/></svg><span><span class="hint-hover">Hover</span><span class="hint-tap">Tap</span><span class="hint-more"> for U-Net</span></span></span>
     </div>
     <div>
       <a class="pub-title" href="https://link.springer.com/article/10.1007/s10278-025-01639-8" target="_blank" rel="noopener">Ultra-Low-Dose CTPA Using Sparse Sampling CT Combined with the U-Net for Deep Learning-Based Artifact Reduction: An Exploratory Study</a>

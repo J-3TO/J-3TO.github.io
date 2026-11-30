@@ -167,6 +167,15 @@
   object-fit: contain;
 }
 
+/* Wide scans: show the whole image on black, like a scan viewer. */
+.pub-thumb.letterbox {
+  background: #000;
+}
+
+.pub-thumb.letterbox img {
+  object-fit: contain;
+}
+
 /* Before/after comparison slider (driven by assets/js/compare-slider.js).
    --pos is the divider position: the top image shows left of it. */
 .compare {
@@ -184,6 +193,17 @@
 
 .compare .compare-top {
   clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+/* Vertical variant: the divider is horizontal and moves up and down;
+   the top image shows above it. */
+.compare.vertical {
+  cursor: ns-resize;
+  touch-action: pan-x;          /* vertical drags move the divider, not the page */
+}
+
+.compare.vertical .compare-top {
+  clip-path: inset(0 0 calc(100% - var(--pos)) 0);
 }
 
 /* Keyboard / screen-reader control; pointer input is handled in JS */
@@ -212,6 +232,18 @@
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.35);
   pointer-events: none;
 }
+
+.compare.vertical .compare-handle {
+  top: var(--pos);
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.compare.vertical .compare-knob svg { transform: rotate(90deg); }
 
 .compare-knob {
   position: absolute;
@@ -248,7 +280,8 @@
   color: var(--link);
 }
 
-.compare-label {
+.compare-label,
+.swap-hint {
   position: absolute;
   z-index: 1;                   /* above the divider line */
   bottom: 6px;
@@ -265,6 +298,70 @@
 
 .compare-label.left  { left: 6px; }
 .compare-label.right { right: 6px; }
+.compare-label.top   { top: 6px; bottom: auto; }
+
+/* Hover-swap thumbnail: the .swap-top image fades in on hover or keyboard
+   focus. On touch screens (no hover) a tap focuses it instead; tapping
+   elsewhere swaps back. */
+.swap .swap-top {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.swap:hover .swap-top,
+.swap:focus-visible .swap-top {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .swap:focus .swap-top { opacity: 1; }
+}
+
+.swap:focus { outline: none; }
+
+.swap:focus-visible {
+  box-shadow: 0 0 0 2px var(--link);
+}
+
+/* "Hover for U-Net" badge (shares its look with .compare-label).
+   It says "Tap" on touch screens and fades out once the swap happens. */
+.swap-hint {
+  right: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  /* Nearly opaque, with a faint light ring: it sits on busy, high-contrast
+     streaks, where the translucent .compare-label background is hard to read. */
+  background: rgba(8, 9, 10, 0.85);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+  transition: opacity 0.25s ease;
+}
+
+.swap-hint svg {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+}
+
+.hint-tap { display: none; }
+
+.swap:hover .swap-hint,
+.swap:focus-visible .swap-hint {
+  opacity: 0;
+}
+
+@media (hover: none) {
+  .hint-hover { display: none; }
+  .hint-tap   { display: inline; }
+  .swap:focus .swap-hint { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swap .swap-top,
+  .swap-hint { transition: none; }
+}
 
 /* Text tile used when a paper has no thumbnail image yet.
    The faint radial rays echo sparse-view CT streaks. */
@@ -412,6 +509,11 @@
   .pub-thumb { width: 96px; }
 
   .compare-label { display: none; }
+
+  /* Narrow thumbnails: keep just the icon and "Hover"/"Tap" */
+  .swap-hint { right: 4px; bottom: 4px; padding: 1px 4px; font-size: 9px; }
+
+  .hint-more { display: none; }
 
   .compare-knob { width: 18px; height: 18px; }
 

@@ -22,10 +22,10 @@ title: "Neighbor2Inverse: Self-Supervised Denoising for Low-Dose ROI Phase Contr
   <div class="header-content">
     <h1>Neighbor2Inverse: Self-Supervised Denoising for Low-Dose ROI Phase Contrast CT</h1>
     <p class="author-list">
-      <span class="me">Johannes B. Thalhammer</span>, Tina Dorosti, Sebastian Peterhansl, Daniel Frey, Florian Schaff, Daniela Pfeiffer, Franz Pfeiffer, Martin Donnelley, Ronan Smith, Marcus Kitchen, Jannis Ahlers, Lucy Costello, Lorenzo D’Amico, Kaye Morgan
+      <span class="me">Johannes B. Thalhammer</span>, Lorenzo D’Amico, Lucy Costello, Sebastian Peterhansl, Daniel Frey, Tina Dorosti, Florian Schaff, Jannis Ahlers, Ronan Smith, Marcus Kitchen, Franz Pfeiffer, Martin Donnelley, Daniela Pfeiffer, Kaye S. Morgan
     </p>
     <p class="venue"><em>Under submission</em></p>
-    <p class="header-links"><a href="https://github.com/J-3TO/Neighbor2Inverse" target="_blank" rel="noopener">code</a></p>
+    <p class="header-links"><a href="https://arxiv.org/abs/2605.01075" target="_blank" rel="noopener">arXiv</a><span class="sep">/</span><a href="https://github.com/J-3TO/Neighbor2Inverse" target="_blank" rel="noopener">code</a></p>
   </div>
 
   <!-- ══════════ Abstract ══════════ -->
